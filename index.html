@@ -297,6 +297,12 @@ const DATA=[
  ["Burger King","Veg Makhani Burst Double Patty (Crazy Deal)","v",79,10.2,450,null,1],
  ["McDonald's","New McSaver Chicken Surprise (Take Away)","n",69,12.3,450,null,1],
  ["KFC","Korean Dunked 2pc Hot Wings","n",89,11,240,null,1],
+ ["Burger King","Crispy Chicken Fizzy Meal (Fresher) — app deal","n",159,16,613,22,1],
+ ["Burger King","Crispy Veg Peri Peri Meal (R) — delivery deal","v",148,10.7,526,19,1],
+ ["Burger King","Crispy Chicken Peri Peri Meal (R) — delivery deal","n",159,16,579,22,1],
+ ["Burger King","Chicken Whopper Jr Fizzy Meal — delivery deal","n",209,17.9,565,null,1],
+ ["KFC","Korean Dunked Zinger Box Meal","n",349,43,1085,54,1],
+ ["KFC","Classic Zinger Box Meal (locator)","n",299,65,1394,null,1],
 ];
 const rows=DATA.map(d=>({chain:d[0],name:d[1],type:d[2],price:d[3],protein:d[4],kcal:d[5],fat:d[6],est:d[7],rpg:d[3]/d[4],per100:100*d[4]/d[3],lean:100*d[4]/d[5]}));
 const $=id=>document.getElementById(id);
@@ -344,8 +350,8 @@ render();
 
 const MEALS=[
  ["McDonald's","Own app Take Away (Safal): McEgg/Surprise/Aloo Regular Meals ₹99 (15.6g/15.7g/11.9g) · Snack Combos from ₹69 · KING Movie Meal (M) ₹275 · Gochujang meals ₹199–229 · McVeggie/McChicken Meal ₹149 · McSpicy Meal ₹209. McDelivery list: Medium combos HURT (drinks dilute). Swiggy/Zomato: Dandiya Meals ₹248.57, Happy Meals ₹219–339 — identical prices both apps."],
- ["Burger King","Own app dine-in Crazy Deals: 2 Crispy Chicken ₹99 (24.8g, ₹3.99/g ★), Crispy Veg Tasty Meal @99, 2 Crispy Veg ₹79. Delivery channel: Crispy Veg @₹29 (code CRISPYVEG29, first order), Veg Makhani Double ₹79 (10.2g), Peri Peri meals ₹148–159, Deluxe Duos ₹199 promo, Mix'N'Match Value Duos ₹109/139, Classic Duos ₹149/199. Super Saver dine-in meals ₹199–449 hurt vs burgers alone. Swiggy Fizz meals ₹148–189 promo."],
- ["KFC","Own app: Chicken Krisper Meal @₹99*237 banner, KFC50 = 50% off, 2pc HC @₹99 on ₹499+ (2nd/3rd order). Dunked Korean range ₹89–349 (Zinger ₹249, Box Meal ₹349). Buddy Meal ₹499/81g (₹6.16/g) · Mixed Zinger Doubles ₹348.57/52g · Wednesday 15pc ₹399 ≈137–147g (₹2.71–2.91/g, Wed only) · Wed 10pc HC ₹649/190g. Feastival & Value Lunch: gone."],
+ ["Burger King","Own app dine-in Crazy Deals: 2 Crispy Chicken ₹99 (24.8g, ₹3.99/g ★), Crispy Veg Tasty Meal @99, 2 Crispy Veg ₹79. Delivery: Crispy Veg @₹29 (code CRISPYVEG29, first order), Crispy Chicken Fizzy Meal ₹159 (16g) & Fizz Meal ₹199, Crispy Veg Fizzy Meal ₹149, Peri Peri Meals ₹148–159, Veg Makhani Double ₹79 (10.2g), Mix'N'Match Value Duos ₹109/139, Classic Duos ₹149/199, Deluxe Duos ₹199 promo, Value Meal For 1 ₹159/179, Deluxe Meal For 1 ₹229. Super Saver dine-in ₹199–449. Swiggy promo meals ₹148–449."],
+ ["KFC","Own app: Chicken Krisper Meal @₹99*237 banner, KFC50 = 50% off, 2pc HC @₹99 on ₹499+ (2nd/3rd order). Dunked Korean range ₹89–349 (Zinger ₹249, Box Meal ₹349). Buddy Meal ₹499/81g (₹6.16/g) · Mixed Zinger Doubles ₹348.57/52g · Wednesday 15pc ₹399 ≈137–147g (₹2.71–2.91/g, Wed only) · Wed 10pc HC ₹649/190g. Feastival & Value Lunch: gone. Dunked Zinger Box Meal ₹349 (MRP ₹492) verified in-app."],
  ["Domino's","Own app: free delivery above ₹99 · 1 PLUS 1 — 2 Medium from ₹199 each · Dominoid slices from ₹119. App promo prices: Capsicum Mania ₹69, Veg Parcel ₹29, Garlic Breadsticks ₹99, Choco Lava ₹99. Everyday Value pairs: 2×Peppy Paneer ₹278/68g = ₹4.09/g · 2×Dominator ₹438/76g = ₹5.76/g. Happy Cheesy Hours Gujarat dine-in BOGO. Meal for 2/4 HURT (₹8–15/g). Mania +₹40 drink dilutes."],
  ["Pizza Hut","Official site: Buy-1-Get-3-Free from ₹459 base → ~89.8g protein (₹5.11/g, veg options). Margherita Medium standalone ₹239/60.7g = ₹3.94/g (official). Zomato Ahm: Party Packs ₹1874–2068 HURT (₹10–11/g); Flavour Fun Box of 4 entry ₹399/74.2g = ₹5.38/g. Cheesy Spicy Delight Personal ₹155/31.3g = ₹4.95/g."],
  ["Subway","No true meals in Ahmedabad: Coke Combos add ₹40–50 for 0g protein (HURT, '47% OFF' label = 3–7% real). No bowl/salad meals. Footlongs (Zomato Ahm): Double Egg 30cm ₹379/52g = ₹7.29/g per half-meal best; BMT 30cm ₹549/52g. Breakfast combos exist in Delhi/Mumbai, not Ahm menus."],
