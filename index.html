@@ -4,364 +4,325 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Protein Per Rupee — Ahmedabad Fast Food Index (Dec 2026)</title>
-<meta name="description" content="Every major fast-food chain in Ahmedabad ranked by protein per rupee — with calories, fat, and leanness. Veg, non-veg and egg, by budget.">
+<meta name="description" content="8 fast-food chains in Ahmedabad ranked by protein per rupee — with calories, fat, meals, combos and channel offers (own app vs Swiggy vs Zomato).">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,900&family=Archivo:wght@400;500;600;700;800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet">
 <style>
 :root{
-  --paper:#F6F1E7; --paper2:#EFE7D7; --card:#FFFDF7; --ink:#191713; --ink2:#57503F;
-  --veg:#0E7C46; --nv:#B3271E; --egg:#B46A00; --accent:#E9A426; --line:#191713;
-  --shadow:0 2px 0 var(--ink);
-  --r:10px;
+  --paper:#FAF7F0; --paper2:#F1EADC; --card:#FFFFFF; --ink:#1C1A16; --mut:#6B6455;
+  --veg:#0E7C46; --nv:#B3271E; --egg:#B46A00; --accent:#E9A426; --line:#E2D9C4; --rule:#1C1A16;
+  --r:14px;
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:"Archivo",sans-serif;font-size:16px;line-height:1.5}
-::selection{background:var(--accent);color:var(--ink)}
-.wrap{max-width:1180px;margin:0 auto;padding:0 20px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:"Archivo",sans-serif;font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased}
+::selection{background:var(--accent)}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+h1,h2{font-family:"Fraunces",serif;font-weight:900;line-height:1.04;margin:0;letter-spacing:-.01em}
+h3{font-family:"Archivo",sans-serif;font-weight:800;margin:0}
 .mono{font-family:"Space Mono",monospace}
-h1,h2,h3{font-family:"Archivo Black","Archivo",sans-serif;text-transform:uppercase;line-height:1.02;margin:0}
-a{color:var(--nv)}
 :focus-visible{outline:3px solid var(--veg);outline-offset:2px}
-
-/* ── HERO ─────────────────────────────── */
-.hero{border-bottom:3px solid var(--line);background:
-  radial-gradient(circle at 88% 12%, rgba(233,164,38,.28) 0 120px, transparent 121px),
-  var(--paper)}
-.hero-top{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.14em;text-transform:uppercase;font-weight:700}
-.hero h1{font-size:clamp(44px,9vw,104px);padding:34px 0 6px}
-.hero h1 .hl{background:var(--accent);padding:0 .08em;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.hero-sub{font-size:clamp(16px,2.2vw,21px);max-width:62ch;color:var(--ink2);font-weight:600}
-.hero-sub b{color:var(--ink)}
-.champs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;padding:26px 0 30px}
-.champ{background:var(--card);border:2px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px 18px}
-.champ .tag{font-size:11px;font-weight:800;letter-spacing:.16em;text-transform:uppercase}
-.champ .name{font-family:"Archivo Black",sans-serif;font-size:20px;line-height:1.15;margin:4px 0 2px}
-.champ .big{font-family:"Archivo Black",sans-serif;font-size:38px;line-height:1}
-.champ .meta{color:var(--ink2);font-size:13px;font-weight:600}
-.dot{display:inline-block;width:14px;height:14px;border:2px solid;border-radius:3px;position:relative;vertical-align:-2px;margin-right:6px;background:#fff}
-.dot::after{content:"";position:absolute;inset:3px;border-radius:50%}
+.dot{display:inline-block;width:13px;height:13px;border:2px solid;border-radius:3px;position:relative;vertical-align:-2px;margin-right:6px;background:#fff;flex:none}
+.dot::after{content:"";position:absolute;inset:2.5px;border-radius:50%}
 .dot.veg{border-color:var(--veg)} .dot.veg::after{background:var(--veg)}
 .dot.nv{border-color:#7A4A21} .dot.nv::after{background:var(--nv);border-radius:0;clip-path:polygon(50% 0,100% 100%,0 100%)}
 .dot.egg{border-color:var(--egg)} .dot.egg::after{background:var(--egg)}
 
-/* ── BALANCE STRIP ────────────────────── */
-.balance{background:var(--ink);color:var(--paper);padding:26px 0}
-.balance h2{font-size:clamp(24px,4vw,38px);color:var(--paper)}
-.balance h2 em{font-style:normal;color:var(--accent)}
-.balance p{max-width:78ch;color:#D8D0BE}
-.lean-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:16px}
-.lean{background:#242019;border:1px solid #4A4433;border-radius:var(--r);padding:12px 14px}
-.lean b{display:block;font-size:15px}
-.lean span{color:#B9AF97;font-size:13px}
-.lean .score{font-family:"Archivo Black",sans-serif;color:var(--accent);font-size:22px}
+/* nav */
+.topnav{position:sticky;top:0;z-index:30;background:rgba(250,247,240,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+.topnav .wrap{display:flex;align-items:center;gap:18px;padding-top:10px;padding-bottom:10px}
+.brand{font-family:"Fraunces",serif;font-weight:900;font-size:18px}
+.topnav nav{display:flex;gap:4px;margin-left:auto;flex-wrap:wrap}
+.topnav a{color:var(--ink);text-decoration:none;font-weight:700;font-size:14px;padding:6px 12px;border-radius:999px}
+.topnav a:hover{background:var(--paper2)}
 
-/* ── FILTER BAR ───────────────────────── */
-.filters{position:sticky;top:0;z-index:20;background:var(--paper);border-bottom:3px solid var(--line);padding:12px 0}
+/* hero */
+.hero{padding:44px 0 8px}
+.eyebrow{font-size:12px;font-weight:800;letter-spacing:.18em;text-transform:uppercase;color:var(--mut)}
+.hero h1{font-size:clamp(42px,7.5vw,84px);margin:10px 0 12px}
+.hero h1 em{font-style:italic;color:var(--veg)}
+.hero-sub{font-size:clamp(16px,2vw,19px);max-width:64ch;color:#3E3A30}
+.champs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:14px;margin:26px 0 8px}
+.champ{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px 18px}
+.champ .tag{font-size:11px;font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--mut)}
+.champ .name{font-weight:800;font-size:17px;margin:3px 0 2px}
+.champ .big{font-family:"Fraunces",serif;font-weight:900;font-size:34px;line-height:1.05}
+.champ .meta{color:var(--mut);font-size:13px;font-weight:600}
+
+/* balance */
+.balance{margin:26px 0 0;background:var(--ink);color:#F3EDDD;border-radius:18px;padding:26px 28px}
+.balance h2{color:#F3EDDD;font-size:clamp(24px,3.6vw,36px)}
+.balance h2 em{font-style:italic;color:var(--accent)}
+.balance p{max-width:76ch;color:#CFC6AE;margin:10px 0 0}
+.lean-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px;margin-top:18px}
+.lean{background:#262219;border:1px solid #4A4330;border-radius:12px;padding:14px}
+.lean .score{font-family:"Fraunces",serif;font-weight:900;color:var(--accent);font-size:26px}
+.lean b{display:block;margin-top:2px}
+.lean span{color:#B3A98F;font-size:13px}
+
+/* filters */
+.filters{position:sticky;top:53px;z-index:20;background:rgba(250,247,240,.95);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);padding:10px 0}
 .filters .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
-.pill{font-family:"Archivo",sans-serif;font-weight:800;font-size:14px;border:2px solid var(--line);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
-.pill:hover{transform:translateY(-1px)}
-.pill[aria-pressed="true"]{background:var(--ink);color:var(--paper)}
+.pill{font-family:"Archivo",sans-serif;font-weight:700;font-size:14px;border:1.5px solid var(--ink);background:var(--card);color:var(--ink);border-radius:999px;padding:7px 14px;cursor:pointer}
+.pill:hover{background:var(--paper2)}
+.pill[aria-pressed="true"]{background:var(--ink);color:#fff}
 .pill.veg[aria-pressed="true"]{background:var(--veg);border-color:var(--veg)}
 .pill.nv[aria-pressed="true"]{background:var(--nv);border-color:var(--nv)}
-.search{flex:1 1 200px;font:600 15px "Archivo",sans-serif;padding:9px 14px;border:2px solid var(--line);border-radius:999px;background:var(--card);color:var(--ink)}
-select.pill{appearance:none}
-.count{font-size:13px;font-weight:700;color:var(--ink2)}
+.search{flex:1 1 210px;font:600 15px "Archivo",sans-serif;padding:9px 14px;border:1.5px solid var(--ink);border-radius:999px;background:var(--card);color:var(--ink)}
+.count{font-size:13px;font-weight:700;color:var(--mut)}
 
-/* ── TABLE ────────────────────────────── */
-.table-wrap{overflow-x:auto;padding:22px 0 8px}
-table{width:100%;border-collapse:collapse;background:var(--card);border:2px solid var(--line);box-shadow:var(--shadow);min-width:860px}
-caption{text-align:left;font-weight:800;padding:0 0 10px;font-size:15px}
-th,td{padding:9px 10px;border-bottom:1px solid #E3DCC8;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
-th{font-size:12px;letter-spacing:.08em;text-transform:uppercase;background:var(--paper2);border-bottom:2px solid var(--line);cursor:pointer;user-select:none}
+/* table */
+.table-wrap{overflow-x:auto;padding:20px 0 4px}
+table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);border-radius:var(--r);overflow:hidden;min-width:880px}
+caption{text-align:left;font-weight:800;padding:0 0 10px}
+th,td{padding:9px 11px;border-bottom:1px solid #EDE6D5;text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+th{font-size:11.5px;letter-spacing:.07em;text-transform:uppercase;background:var(--paper2);cursor:pointer;user-select:none}
 th:first-child,td:first-child{text-align:left}
-td.item{font-weight:700;white-space:normal;min-width:210px}
-td.chain{color:var(--ink2);font-weight:600;font-size:13px}
-tbody tr:hover{background:#FBF3DE}
-tr.win td{background:#EAF6EE}
+td.item{font-weight:700;white-space:normal;min-width:215px}
+td.chain{color:var(--mut);font-weight:600;font-size:13px}
+tbody tr:hover{background:#FBF6E9}
+tr.win td{background:#ECF6EF}
 .num{font-family:"Space Mono",monospace;font-weight:700}
-.badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.06em;padding:2px 8px;border-radius:999px;border:1.5px solid var(--line);text-transform:uppercase}
-.badge.lean{background:var(--veg);color:#fff;border-color:var(--veg)}
-.badge.bal{background:var(--accent)}
-.badge.heavy{background:#F3D9D2;color:var(--nv);border-color:var(--nv)}
-.est{color:var(--ink2);font-size:11px;font-weight:700}
+.badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;padding:2px 9px;border-radius:999px;text-transform:uppercase}
+.badge.lean{background:var(--veg);color:#fff}
+.badge.bal{background:var(--accent);color:var(--ink)}
+.badge.heavy{background:#F6E3DC;color:var(--nv)}
+.est{color:var(--mut);font-size:11px;font-weight:700}
+.chan{font-size:11px;font-weight:800;padding:1px 7px;border-radius:999px;background:var(--paper2);border:1px solid var(--line)}
 
-/* ── SECTIONS ─────────────────────────── */
-section{padding:34px 0}
-h2.sec{font-size:clamp(26px,4.5vw,44px);border-bottom:3px solid var(--line);padding-bottom:10px;margin-bottom:18px}
-h2.sec .thin{color:var(--ink2);font-family:"Archivo",sans-serif;font-size:.45em;letter-spacing:.05em;text-transform:none;font-weight:700;vertical-align:middle}
+/* sections */
+section{padding:30px 0 6px}
+h2.sec{font-size:clamp(26px,4vw,40px);border-bottom:2px solid var(--rule);padding-bottom:10px;margin-bottom:16px}
+h2.sec .thin{color:var(--mut);font-family:"Archivo",sans-serif;font-weight:700;font-size:.42em;letter-spacing:.02em;text-transform:none;vertical-align:middle}
 .chain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
-.ccard{background:var(--card);border:2px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:18px}
-.ccard h3{font-size:22px;margin-bottom:2px}
-.ccard .sub{color:var(--ink2);font-size:13px;font-weight:600;margin-bottom:10px}
+.ccard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.ccard h3{font-size:20px;font-family:"Fraunces",serif;font-weight:900}
+.ccard .sub{color:var(--mut);font-size:13px;font-weight:600;margin:2px 0 10px}
 .ccard ul{margin:0;padding:0;list-style:none}
-.ccard li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed #D8CFB4;font-size:14px}
+.ccard li{display:flex;justify-content:space-between;gap:12px;padding:7px 0;border-bottom:1px dashed var(--line);font-size:14px}
 .ccard li:last-child{border-bottom:0}
-.ccard .win-item{font-weight:800}
 .budget-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
-.bcard{border:2px solid var(--line);border-radius:var(--r);background:var(--card);box-shadow:var(--shadow);padding:18px}
-.bcard .amt{font-family:"Archivo Black",sans-serif;font-size:34px}
+.bcard{border:1px solid var(--line);border-radius:var(--r);background:var(--card);padding:18px}
+.bcard .amt{font-family:"Fraunces",serif;font-weight:900;font-size:32px}
 .bcard p{margin:6px 0;font-size:14px}
-.bcard b{font-size:15px}
-.notes{background:var(--paper2);border:2px solid var(--line);border-radius:var(--r);padding:18px 20px;font-size:14px}
+.notes{background:var(--paper2);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;font-size:14px}
 .notes li{margin:5px 0}
-footer{border-top:3px solid var(--line);padding:22px 0 40px;color:var(--ink2);font-size:13px;font-weight:600}
-@media (max-width:640px){ .hero h1{font-size:46px} th,td{padding:8px 7px} }
-@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} *{transition:none!important} }
+.meal-tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+.mcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
+.mcard h3{font-family:"Fraunces",serif;font-weight:900;font-size:20px;margin-bottom:4px}
+.mcard .msub{color:var(--mut);font-size:13px;font-weight:600;margin-bottom:10px}
+.mcard table{min-width:0;border:none;box-shadow:none}
+.mcard th,.mcard td{padding:6px 7px;font-size:13px}
+.mcard td.item{min-width:0}
+footer{border-top:2px solid var(--rule);margin-top:26px;padding:22px 0 42px;color:var(--mut);font-size:13px;font-weight:600}
+@media (max-width:640px){ .hero h1{font-size:44px} }
+@media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
 </style>
 </head>
 <body>
 
-<header class="hero">
-  <div class="wrap">
-    <div class="hero-top"><span>Ahmedabad, India · Dec 2026</span><span>9 chains · 80+ items · Official sheets</span></div>
-    <h1>Protein<br>per <span class="hl">Rupee</span></h1>
-    <p class="hero-sub">Every major fast-food chain in Ahmedabad, priced and weighed. **Protein is only half the story** — calories and fat decide whether that protein is worth it. This chart shows all three: <b>₹ per gram of protein</b>, <b>protein per 100 kcal</b> (leanness), and <b>fat</b>.</p>
-    <div class="champs" id="champs"></div>
-  </div>
-</header>
+<div class="topnav"><div class="wrap">
+  <span class="brand">Protein₹<span style="color:var(--veg)">Index</span></span>
+  <nav aria-label="Sections">
+    <a href="#chart-sec">Chart</a><a href="#chains-sec">Chains</a><a href="#meals-sec">Meals &amp; Combos</a><a href="#budget-sec">Budgets</a>
+  </nav>
+</div></div>
 
-<div class="balance">
-  <div class="wrap">
-    <h2>Protein <em>without</em> the fat bomb</h2>
-    <p>A 40g-protein item with 50g fat is a worse deal than a 28g item with 9g fat. Sort the chart by <b>“P / 100 kcal”</b> to see the leanest protein in fast food. The all-round champions:</p>
+<header class="hero"><div class="wrap">
+  <p class="eyebrow">Ahmedabad · Dec 2026 · 8 chains · phone-verified prices</p>
+  <h1>Protein per rupee,<br><em>without the fat bomb.</em></h1>
+  <p class="hero-sub">Every major fast-food chain in Ahmedabad — priced in the chains' <b>own apps</b>, on <b>Swiggy</b> and on <b>Zomato</b> — ranked by ₹ per gram of protein, with calories, fat and leanness on every row. Because 40g protein with 50g fat attached is a bad trade.</p>
+  <div class="champs" id="champs"></div>
+  <div class="balance">
+    <h2>Leanest protein <em>per 100 calories</em></h2>
+    <p>Sort the chart by “P/100kcal” to see protein efficiency. These ≥20g-protein items deliver the most protein for the fewest calories:</p>
     <div class="lean-grid" id="leanGrid"></div>
   </div>
-</div>
+</div></header>
 
-<div class="filters" role="region" aria-label="Chart filters">
-  <div class="wrap">
-    <div class="row" style="margin-bottom:8px">
-      <button class="pill" data-diet="all" aria-pressed="true">All</button>
-      <button class="pill veg" data-diet="veg" aria-pressed="false"><span class="dot veg" aria-hidden="true"></span>Veg</button>
-      <button class="pill nv" data-diet="nv" aria-pressed="false"><span class="dot nv" aria-hidden="true"></span>Non-Veg + Egg</button>
-      <span style="width:6px"></span>
-      <button class="pill" data-tier="all" aria-pressed="true">Any price</button>
-      <button class="pill" data-tier="100" aria-pressed="false">≤ ₹100</button>
-      <button class="pill" data-tier="200" aria-pressed="false">≤ ₹200</button>
-      <button class="pill" data-tier="300" aria-pressed="false">≤ ₹300</button>
-      <button class="pill" data-tier="350" aria-pressed="false">≤ ₹350</button>
-    </div>
-    <div class="row">
-      <input class="search" id="search" type="search" placeholder="Search item or chain… (e.g. smoky, paneer, subway)" aria-label="Search items">
-      <select class="pill" id="chainSel" aria-label="Filter by chain"><option value="all">All chains</option></select>
-      <select class="pill" id="sortSel" aria-label="Sort chart">
-        <option value="rpg">Sort: ₹ per gram protein ↑</option>
-        <option value="protein">Sort: Most protein ↓</option>
-        <option value="lean">Sort: Leanest (protein/100kcal) ↓</option>
-        <option value="price">Sort: Price ↑</option>
-        <option value="fatlow">Sort: Lowest fat ↓</option>
-      </select>
-      <span class="count" id="count" aria-live="polite"></span>
-    </div>
+<div class="filters" role="region" aria-label="Chart filters"><div class="wrap">
+  <div class="row" style="margin-bottom:8px">
+    <button class="pill" data-diet="all" aria-pressed="true">All</button>
+    <button class="pill veg" data-diet="veg" aria-pressed="false"><span class="dot veg" aria-hidden="true"></span>Veg</button>
+    <button class="pill nv" data-diet="nv" aria-pressed="false"><span class="dot nv" aria-hidden="true"></span>Non-Veg + Egg</button>
+    <span style="width:6px"></span>
+    <button class="pill" data-tier="all" aria-pressed="true">Any price</button>
+    <button class="pill" data-tier="100" aria-pressed="false">≤ ₹100</button>
+    <button class="pill" data-tier="200" aria-pressed="false">≤ ₹200</button>
+    <button class="pill" data-tier="300" aria-pressed="false">≤ ₹300</button>
+    <button class="pill" data-tier="350" aria-pressed="false">≤ ₹350</button>
   </div>
-</div>
+  <div class="row">
+    <input class="search" id="search" type="search" placeholder="Search item or chain… (smoky, paneer, dunked)" aria-label="Search items">
+    <select class="pill" id="chainSel" aria-label="Filter by chain"><option value="all">All chains</option></select>
+    <select class="pill" id="sortSel" aria-label="Sort chart">
+      <option value="rpg">Sort: ₹ per gram protein ↑</option>
+      <option value="protein">Sort: Most protein ↓</option>
+      <option value="lean">Sort: Leanest (P/100kcal) ↓</option>
+      <option value="price">Sort: Price ↑</option>
+      <option value="fatlow">Sort: Lowest fat ↓</option>
+    </select>
+    <span class="count" id="count" aria-live="polite"></span>
+  </div>
+</div></div>
 
 <main class="wrap">
-  <div class="table-wrap">
+  <div class="table-wrap" id="chart-sec">
     <table id="chart" aria-describedby="tableNote">
-      <caption>Complete chart — price, protein, calories, fat, and value. Green rows = category winners.</caption>
-      <thead><tr>
-        <th scope="col">Item</th><th scope="col">Chain</th><th scope="col" aria-sort="ascending">₹</th>
-        <th scope="col">Protein g</th><th scope="col">kcal</th><th scope="col">Fat g</th>
-        <th scope="col">₹/g protein</th><th scope="col">g per ₹100</th><th scope="col">P /100kcal</th><th scope="col">Fat verdict</th>
-      </tr></thead>
+      <caption>Complete chart — price, protein, calories, fat, value &amp; leanness. Green rows = category winners.</caption>
+      <thead><tr><th scope="col">Item</th><th scope="col">Chain</th><th scope="col">₹</th><th scope="col">Protein g</th><th scope="col">kcal</th><th scope="col">Fat g</th><th scope="col">₹/g</th><th scope="col">g/₹100</th><th scope="col">P/100kcal</th><th scope="col">Fat verdict</th></tr></thead>
       <tbody id="tbody"></tbody>
     </table>
-    <p id="tableNote" class="est" style="margin-top:8px">Prices: official/dine-in Ahmedabad (channel differences noted per chain below). [est] = estimated from per-100g data or macro arithmetic. Fat “—” = not published in the official sheet extract.</p>
+    <p id="tableNote" class="est" style="margin-top:8px">Prices: official dine-in/app unless the item is Swiggy/Zomato-channel (flagged in Meals section). [est] = derived from per-100g data or macro arithmetic. Fat “—” = not published in the extract used.</p>
   </div>
 
-  <section aria-labelledby="chains-h">
-    <h2 class="sec" id="chains-h">Chain winners <span class="thin">— one card per chain</span></h2>
+  <section aria-labelledby="meals-h" id="meals-sec">
+    <h2 class="sec" id="meals-h">Meals &amp; combos <span class="thin">— channel offers differ: own app ≠ Swiggy ≠ Zomato. Protein computed from components.</span></h2>
+    <div class="meal-tables" id="mealGrid"></div>
+  </section>
+
+  <section aria-labelledby="chains-h" id="chains-sec">
+    <h2 class="sec" id="chains-h">Chain winners <span class="thin">— best item per chain</span></h2>
     <div class="chain-grid" id="chainGrid"></div>
   </section>
 
-  <section aria-labelledby="budget-h">
+  <section aria-labelledby="budget-h" id="budget-sec">
     <h2 class="sec" id="budget-h">By budget <span class="thin">— best single item in your pocket</span></h2>
     <div class="budget-grid" id="budgetGrid"></div>
   </section>
 
   <section aria-labelledby="how-h">
-    <h2 class="sec" id="how-h">How to read this <span class="thin">— and what the fine print hides</span></h2>
-    <div class="notes">
-      <ul>
-        <li><b>₹/g protein</b> = price ÷ protein grams. Lower wins. <b>P/100kcal</b> = leanness. <b>Fat verdict:</b> Lean ≥8g protein/100kcal · Balanced 5–8 · Fat-heavy &lt;5 (protein comes with a fat tax).</li>
-        <li><b>Channel is destiny:</b> dine-in/app prices are primary. Zomato/Swiggy add ~10% (Domino's, McD) to ~100% (BK wings ₹119→₹209/4pc; KFC Smoky 2pc ₹195→₹248.57). Pizza Hut official-site prices exclude GST; Zomato Ahmedabad adds ~40%.</li>
-        <li><b>Recipe drift:</b> BK Fried Wings protein fell ~30% between the 2022 and Jul-2026 sheets — older web databases (and the Gemini output this replaces) mix vintages.</li>
-        <li><b>Estimates flagged [est]:</b> La Pino'z whole-slice protein (no published gram weight; modelled 330g), Wow! Momo per-5pc conversions (official data is per-100g), Domino's Classic Mania (~17g via Onion Mania equivalent), a few fat values via macro arithmetic.</li>
-        <li><b>Unavailable in Ahmedabad (Dec 2026):</b> KFC Double Down/Chizza/Egg Burgers, McD Triple Cheese, Subway Cheese Pull & Lamb BMT, BK bone-in Fried Chicken, Taco Bell Sriracha/Bean Burrito standalones — in booklets, not on menus.</li>
-        <li><b>Sodium watch:</b> Paneer Zinger 1946mg, Subway Cheesy line up to 1572mg, BK 15pc wings 1806mg per serve. High protein ≠ healthy — check the fat + sodium columns.</li>
-      </ul>
-    </div>
+    <h2 class="sec" id="how-h">How to read this <span class="thin">— fine print included</span></h2>
+    <div class="notes"><ul>
+      <li><b>₹/g protein</b> lower wins. <b>P/100kcal</b> = leanness. <b>Fat verdict:</b> Lean ≥8 · Balanced 5–8 · Fat-heavy &lt;5.</li>
+      <li><b>Meals usually dilute protein</b> (drinks = 0g protein at full price). Exceptions: McD ₹99 Everyday Value Meal (dine-in), McSpicy+Fries no-drink bundles ₹249, BK Crazy App Deals (2 Crispy Chicken ₹99), Domino's Everyday Value pairs, KFC Wednesday bucket, Pizza Hut Buy-1-Get-3-Free, Taco Bell Everyday Value 4-packs.</li>
+      <li><b>Channel is destiny:</b> BK own-app Crazy Deals ≈50% under aggregator MRP; Swiggy shows ~50%-off promo tags; Zomato Ahmedabad runs +10–100% over dine-in depending on chain (worst: BK wings).</li>
+      <li><b>[est] flags:</b> La Pino'z whole-slice protein (no published gram weight), Wow-style conversions (dropped chain), a few fat values via macro arithmetic, KFC Wednesday bucket mix (137–147g range), Taco Bell Zingy Kicks protein from sheet.</li>
+      <li><b>Sodium watch:</b> Paneer Zinger 1946mg, Subway Cheesy line to 1572mg, BK wings packs to 1806mg+. High protein ≠ healthy.</li>
+      <li>Jain: McD NONG SKUs exist (₹79); pizza-chain Jain prep is not officially guaranteed — confirm per outlet.</li>
+    </ul></div>
   </section>
 </main>
 
-<footer>
-  <div class="wrap">
-    <p>Protein Per Rupee — Ahmedabad Fast Food Index · Data: official chain nutrition sheets (McD Apr-2024 West&South · BK Jul-2026 · KFC V6 Mar-2026 · Pizza Hut India PDF · Subway Aug-2026 · Domino's live menu JSON · Taco Bell India 01.04.26 · La Pino'z per-100g · Wow per-100g). Prices checked 11–12 Dec 2026. Built from a 25-agent research swarm; full evidence in the linked markdown reports on GitHub.</p>
-    <p>Green dot = Veg · Brown/red triangle = Non-Veg · Egg items marked (E) and counted as Non-Veg.</p>
-  </div>
-</footer>
+<footer><div class="wrap">
+  <p>Protein₹ Index · Ahmedabad · Data: official nutrition sheets (McD Apr-2024 · BK Jul/Dec-2026 · KFC V6 · Pizza Hut India PDF · Subway Aug-2026 · Domino's menu JSON · Taco Bell India 01.04.26 · La Pino'z per-100g) + live phone-app captures (Swiggy, BK app, KFC app — Prahlad Nagar, Dec 2026). Green dot = Veg · Triangle = Non-Veg · (E) = Egg counted as Non-Veg.</p>
+</div></footer>
 
 <script>
-/* type: v=veg, n=non-veg, e=egg · fat null = not published · est=true where derived */
 const DATA=[
- // McDonald's (West, dine-in)
- ["McDonald's","McEgg Burger","e",75,12.2,298,null,1],
- ["McDonald's","McEgg + Protein Plus slice","e",100,17.2,340,15,1],
- ["McDonald's","Crispy Fried Chicken 1pc","n",109,17.2,287,14.3,0],
- ["McDonald's","McChicken","n",159,15.7,401,16,1],
- ["McDonald's","Chicken Maharaja Mac","n",285,33.9,695,35,1],
- ["McDonald's","Chicken Maharaja Mac + 2× Protein Plus","n",335,43.9,745,37,1],
- ["McDonald's","McSpicy Premium Chicken","n",269,31.7,623,32,1],
- ["McDonald's","Sausage & Egg McMuffin (breakfast)","n",165,22.5,354,15.9,0],
- ["McDonald's","McAloo Tikki","v",79,8.5,340,11.3,0],
- ["McDonald's","McAloo Tikki + 2× Protein Plus","v",129,18.5,410,13,1],
- ["McDonald's","McSpicy Paneer","v",225,20.3,653,39.5,0],
- ["McDonald's","Veg Maharaja Mac","v",235,24.2,833,40,1],
+ ["McDonald's","McEgg Burger","e",75,12.2,298,null,1],["McDonald's","McEgg + Protein Plus slice","e",100,17.2,342,15,1],
+ ["McDonald's","McEgg + 3× Protein Plus slices","e",150,27.2,430,null,1],
+ ["McDonald's","Crispy Fried Chicken 1pc","n",109,17.2,287,14.3,0],["McDonald's","McChicken","n",159,15.7,401,16,1],
+ ["McDonald's","Chicken Maharaja Mac","n",285,33.9,695,35,1],["McDonald's","Chicken Maharaja Mac + 3× Protein Plus","n",360,48.9,827,null,1],
+ ["McDonald's","McSpicy Premium Chicken","n",269,31.7,623,32,1],["McDonald's","Sausage & Egg McMuffin (breakfast)","n",165,22.5,354,15.9,0],
+ ["McDonald's","McAloo Tikki","v",79,8.5,340,11.3,0],["McDonald's","McAloo Tikki + 2× Protein Plus","v",129,18.5,410,13,1],
+ ["McDonald's","McSpicy Paneer","v",225,20.3,653,39.5,0],["McDonald's","Veg Maharaja Mac","v",235,24.2,833,40,1],
  ["McDonald's","Veg Maharaja Mac + 2× Protein Plus","v",285,34.2,900,42,1],
- // Burger King (dine-in/app replica)
- ["Burger King","BK Egg Burger","e",59,10.0,251,12.1,0],
- ["Burger King","Crispy Chicken","n",75,12.4,299,13.2,0],
- ["Burger King","Grilled Chicken Wings 4pc","n",119,28,335,9,0],
- ["Burger King","Fried Chicken Wings 4pc","n",119,22.7,298,16.9,0],
- ["Burger King","Chicken Tandoori Grill","n",149,31.1,395,12.6,0],
- ["Burger King","Chicken Whopper Double Patty","n",219,42.8,657,24.5,0],
- ["Burger King","Grilled Chicken Wings 10pc","n",279,70.3,838,22,0],
- ["Burger King","Grilled Chicken Wings 15pc","n",399,113,1350,36,0],
- ["Burger King","Boneless Wings 7pc (delivery ₹289)","n",289,32.3,205,18.5,0],
- ["Burger King","Crispy Veg","v",55,7.1,306,10,0],
- ["Burger King","Paneer King's Melt*","v",129,18.5,600,33.1,1],
- ["Burger King","Crunchy Veg Whopper","v",189,16,367,13,0],
- // KFC (official Ahmedabad)
- ["KFC","Smoky Red Grilled 1pc","n",99,21,171,6,1],
- ["KFC","Smoky Red Grilled 2pc","n",195,42,342,12,1],
- ["KFC","Hot & Crispy 1pc","n",99,19,320,20,0],
- ["KFC","Hot & Crispy 2pc","n",185,38,640,40,0],
- ["KFC","Classic Chicken Krisper","n",99,17,405,17,0],
- ["KFC","Spicy Chicken Krisper","n",99,17,342,8,0],
- ["KFC","Double Chicken Roll","n",149,23,526,27,0],
- ["KFC","Classic Chicken Rice Bowlz","n",199,36,547,18,0],
- ["KFC","Peri Peri Strips 6pc","n",269,54,808,46,1],
- ["KFC","Popcorn Chicken Medium","n",139,27,476,20,1],
- ["KFC","Classic Zinger (new SKU)","n",179,27,612,29,0],
- ["KFC","Spicy Zinger","n",199,28,439,16,0],
- ["KFC","Zinger Pro","n",229,29,529,29,0],
- ["KFC","Hot & Crispy 4pc Bucket","n",379,76,1280,80,0],
- ["KFC","Wednesday 15pc Bucket (Wed only)","n",399,134,1900,95,1],
- ["KFC","Chatpata Chana Burger","v",69,9,366,null,0],
- ["KFC","Paneer Zinger","v",189,24,643,null,0],
- // Domino's (live menu JSON; Regular = whole pizza)
- ["Domino's","Pizza Mania Classic","v",50,17.1,547,16,1],
- ["Domino's","Pizza Mania Onion (Classic HT)","v",71,17.1,547,16.2,0],
- ["Domino's","Pizza Mania Chicken Sausage","n",109,19.7,586,18.9,0],
- ["Domino's","Margherita Regular (specialty)","v",120,23.6,688,26.1,0],
- ["Domino's","Peppy Paneer Regular","v",284,34,857,39.1,0],
- ["Domino's","Farmhouse Regular","v",274,25.2,727,28,0],
- ["Domino's","Chicken Dominator Regular","n",369,38,801,31.5,0],
- // Pizza Hut (Zomato Ahmedabad; personal = whole pan)
- ["Pizza Hut","Margherita Personal","v",152,31.9,725,21.2,0],
- ["Pizza Hut","Spiced Paneer Personal","v",317,43.3,816,29.1,0],
- ["Pizza Hut","Veggie Supreme Personal","v",372,35.5,853,28.8,0],
- ["Pizza Hut","Southern Fiery Paneer Personal","v",379,41.6,1198,36.7,0],
- ["Pizza Hut","BBQ Baked Wings 6pc","n",249,45.4,483,22.9,0],
- ["Pizza Hut","Spicy Baked Wings 4pc","n",219,24.4,243,15.1,0],
- ["Pizza Hut","Chicken Supreme Personal","n",407,47.8,891,35.6,0],
- ["Pizza Hut","Southern Fiery Chicken Personal","n",409,50.3,978,29,0],
- // Subway (Zomato Ahmedabad)
+ ["Burger King","BK Egg Burger","e",59,10.0,251,12.1,0],["Burger King","2 Crispy Chicken (Crazy Deal)","n",99,24.8,599,26.4,0],
+ ["Burger King","Crispy Chicken","n",75,12.4,299,13.2,0],["Burger King","Crispy Chicken Double Patty","n",119,20.4,430,21.3,0],
+ ["Burger King","Grilled Chicken Wings 4pc","n",119,28,335,9,0],["Burger King","Fried Chicken Wings 4pc","n",119,22.7,298,16.9,0],
+ ["Burger King","Chicken Tandoori Grill","n",149,31.1,395,12.6,0],["Burger King","Chicken Whopper Double Patty","n",219,42.8,657,24.5,0],
+ ["Burger King","Grilled Chicken Wings 10pc","n",279,70.3,838,22,0],["Burger King","Grilled Chicken Wings 15pc","n",399,113,1350,36,0],
+ ["Burger King","Boneless Wings 7pc (delivery ₹289)","n",289,32.3,334,18.5,1],
+ ["Burger King","Crispy Veg","v",55,7.1,306,10,0],["Burger King","2 Crispy Veg (Crazy Deal)","v",79,14.2,612,20,1],
+ ["Burger King","Paneer King's Melt*","v",129,18.5,600,33.1,1],["Burger King","Crunchy Veg Whopper","v",189,16,367,13,0],
+ ["KFC","Smoky Red Grilled 1pc","n",99,21,171,6,1],["KFC","Smoky Red Grilled 2pc","n",195,42,342,12,1],
+ ["KFC","Hot & Crispy 1pc","n",99,19,320,20,0],["KFC","Hot & Crispy 2pc","n",185,38,640,40,0],
+ ["KFC","Classic Chicken Krisper","n",99,17,405,17,0],["KFC","Chicken Krisper Meal @₹99 (app banner)","n",99,22,629,null,1],
+ ["KFC","Korean Dunked 2pc Hot Wings","n",89,11,240,null,0],
+ ["KFC","Double Chicken Roll","n",149,23,526,27,0],["KFC","Classic Chicken Rice Bowlz","n",199,36,547,18,0],
+ ["KFC","Peri Peri Strips 6pc","n",269,54,808,46,1],["KFC","Popcorn Chicken Medium","n",139,27,476,20,1],
+ ["KFC","Classic Zinger (new SKU)","n",179,27,612,29,0],["KFC","Spicy Zinger","n",199,28,439,16,0],
+ ["KFC","Hot & Crispy 4pc Bucket","n",379,76,1280,80,0],["KFC","Wednesday 15pc Bucket (Wed only)","n",399,140,2300,100,1],
+ ["KFC","Chatpata Chana Burger","v",69,9,366,null,0],["KFC","Paneer Zinger","v",189,24,643,null,0],
+ ["Domino's","Pizza Mania Classic","v",50,17.1,547,16,1],["Domino's","Pizza Mania Onion (Classic HT)","v",71,17.1,547,16.2,0],
+ ["Domino's","Pizza Mania Chicken Sausage","n",109,19.7,586,18.9,0],["Domino's","Margherita Regular (specialty)","v",120,23.6,688,26.1,0],
+ ["Domino's","Peppy Paneer Regular","v",284,34,857,39.1,0],["Domino's","Farmhouse Regular","v",274,25.2,727,28,0],
+ ["Domino's","Chicken Dominator Regular","n",369,38,801,31.5,0],["Domino's","Peppy Paneer Cheese Burst Regular","v",349,41.8,1069,51,0],
+ ["Pizza Hut","Margherita Personal","v",152,31.9,725,21.2,0],["Pizza Hut","Cheesy Spicy Delight Personal (FFP)","v",155,31.3,881,39.1,0],
+ ["Pizza Hut","Spiced Paneer Personal","v",317,43.3,816,29.1,0],["Pizza Hut","Southern Fiery Paneer Personal","v",379,41.6,1198,36.7,0],
+ ["Pizza Hut","BBQ Baked Wings 6pc","n",249,45.4,483,22.9,0],["Pizza Hut","Spicy Baked Wings 4pc","n",219,24.4,243,15.1,0],
+ ["Pizza Hut","Chicken Supreme Personal","n",407,47.8,891,35.6,0],["Pizza Hut","Southern Fiery Chicken Personal","n",409,50.3,978,29,0],
  ["Subway","Cheesy Omelette 6in (CG Road, breakfast)","e",229,27,526,28,0],
- ["Subway","Tandoori Chicken Sandwich 6in","n",279,23,511,22,1],
- ["Subway","Egg'n Chicken Melt 6in","e",309,34,525,23,0],
- ["Subway","Italian BMT Chicken Wrap","n",339,41,604,22,0],
- ["Subway","Cheesy Chicken Tikka 6in","n",389,40,654,22,0],
- ["Subway","Paneer Tikka Sandwich 6in","v",279,20,529,25,1],
- ["Subway","Paneer Tikka Signature Wrap","v",329,29,719,31,0],
+ ["Subway","Tandoori Chicken Sandwich 6in","n",279,23,511,16,1],["Subway","Egg'n Chicken Melt 6in","e",309,34,525,23,0],
+ ["Subway","Italian BMT Chicken Wrap","n",339,41,604,22,0],["Subway","Cheesy Chicken Tikka 6in","n",389,40,654,22,0],
+ ["Subway","Double Egg Omelette 30cm (half = ₹190)","e",379,52,1050,54,0],
+ ["Subway","Paneer Tikka Sandwich 6in","v",279,20,529,25,1],["Subway","Paneer Tikka Signature Wrap","v",329,29,719,31,0],
  ["Subway","Cheesy Paneer Melt 6in","v",379,33,678,37,0],
- // Taco Bell (Ahmedabad aggregators; India sheet 01.04.26)
- ["Taco Bell","Habanero Burrito Chicken","n",169,18,470,14.1,0],
- ["Taco Bell","Crispy Chalupa Chicken","n",239,21.7,445,20.2,0],
- ["Taco Bell","Hot & Cheesy Crunchwrap Chicken","n",275,26.2,679,33.6,0],
- ["Taco Bell","(Lite) Maxx Protein Bowl Chicken","n",325,35,454,9.5,0],
+ ["Taco Bell","Chicken Zingy Kicks 10pc","n",169,25.1,309,11.5,0],["Taco Bell","Habanero Burrito Chicken","n",169,18,470,14.1,0],
+ ["Taco Bell","(Lite) Banger Salad — Chicken Steak","n",274,31,302,8,0],["Taco Bell","Banger Salad Lite Chipotle Chicken","n",259,26,274,7,0],
+ ["Taco Bell","Crispy Chalupa Chicken","n",239,21.7,445,20.2,0],["Taco Bell","(Lite) Maxx Protein Bowl Chicken","n",325,35,454,9.5,0],
  ["Taco Bell","Boss Burrito Chicken","n",349,37.8,845,29.5,0],
- ["Taco Bell","(Lite) Banger Salad — Chicken Steak*","n",259,31,302,8,1],
- ["Taco Bell","Value Rice Bowl Veg","v",129,8.4,372,7.1,0],
- ["Taco Bell","Hot & Cheesy Crunchwrap Veg","v",245,23.1,541,25.6,0],
- ["Taco Bell","(Lite) Banger Salad Paneer","v",259,24,339,15,0],
- ["Taco Bell","Boss Burrito Veg","v",339,27.7,858,30.7,0],
- ["Taco Bell","(Lite) Maxx Protein Bowl Paneer","v",325,24,521,20.2,0],
- // La Pino'z (official site ₹; protein est @330g slice)
- ["La Pino'z","Texas BBQ'ed Personal","n",175,42.6,853,null,1],
- ["La Pino'z","La Pino'z Chicken Trifecta Personal","n",245,48.2,855,26.1,1],
- ["La Pino'z","Margherita Personal","v",120,41.6,1109,null,1],
- ["La Pino'z","Paneer Tikka Butter Masala Personal","v",215,44.2,879,null,1],
- // Wow! Momo (magicpin/Portcart promo ₹; protein est from per-100g)
- ["Wow! Momo","Chicken Thukpa bowl","n",169,34.2,797,47.6,1],
- ["Wow! Momo","Chicken Moburg","n",129,20.7,659,28.3,1],
- ["Wow! Momo","Chicken Himalayan Steam 5pc","n",139,18,321,11.1,1],
- ["Wow! Momo","Chatpata Paneer Steam 5pc","v",129,13.5,374,18.5,1],
- ["Wow! Momo","Veg Himalayan Steam 5pc","v",109,9,262,9,1],
+ ["Taco Bell","Value Rice Bowl Veg","v",129,8.4,372,7.1,0],["Taco Bell","(Lite) Banger Salad Paneer","v",259,24,339,15,0],
+ ["Taco Bell","Hot & Cheesy Crunchwrap Veg","v",245,23.1,541,25.6,0],["Taco Bell","Boss Burrito Veg","v",339,27.7,858,30.7,0],
+ ["La Pino'z","Texas BBQ'ed Personal","n",175,42.6,775,15.3,1],["La Pino'z","La Pino'z Chicken Trifecta Personal","n",245,48.2,777,23.7,1],
+ ["La Pino'z","Margherita Personal","v",120,41.6,1008,42.9,1],["La Pino'z","Paneer Tikka Butter Masala Personal","v",215,44.2,879,null,1],
 ];
-const rows = DATA.map(d=>({chain:d[0],name:d[1],type:d[2],price:d[3],protein:d[4],kcal:d[5],fat:d[6],est:d[7],
-  rpg:d[3]/d[4], per100:100*d[4]/d[3], lean:100*d[4]/d[5]}));
+const rows=DATA.map(d=>({chain:d[0],name:d[1],type:d[2],price:d[3],protein:d[4],kcal:d[5],fat:d[6],est:d[7],rpg:d[3]/d[4],per100:100*d[4]/d[3],lean:100*d[4]/d[5]}));
 const $=id=>document.getElementById(id);
 const dot=t=>t==='v'?'<span class="dot veg" title="Veg"></span>':t==='e'?'<span class="dot egg" title="Egg"></span>':'<span class="dot nv" title="Non-veg"></span>';
 const verdict=r=>r.fat==null?'<span class="badge bal">Fat n/a</span>':r.lean>=8?'<span class="badge lean">Lean ✓</span>':r.lean>=5?'<span class="badge bal">Balanced</span>':'<span class="badge heavy">Fat-heavy</span>';
-
-/* champions + lean strip */
 const byRpg=[...rows].sort((a,b)=>a.rpg-b.rpg);
-const bestVeg=byRpg.find(r=>r.type==='v'), bestNvSingle=rows.filter(r=>r.type!=='v').sort((a,b)=>a.rpg-b.rpg)[0];
 $("champs").innerHTML=[
- ["Best Veg overall",bestVeg],["Best Non-Veg (single-serve)",rows.find(r=>r.name.includes("Smoky Red Grilled 2pc"))],
+ ["Best Veg overall",byRpg.find(r=>r.type==='v')],
+ ["Best Non-Veg (single-serve)",rows.find(r=>r.name.includes("Smoky Red Grilled 2pc"))],
  ["Best bulk buy (Wednesdays)",rows.find(r=>r.name.includes("Wednesday 15pc"))],
  ["Most protein in one item",rows.reduce((a,b)=>b.protein>a.protein?b:a)]
-].map(([t,r])=>`<div class="champ"><div class="tag">${t}</div><div class="name">${dot(r.type)}${r.name}</div><div class="big mono">₹${r.rpg.toFixed(2)}<span style="font-size:16px">/g</span></div><div class="meta">${r.chain} · ₹${r.price} · ${r.protein}g protein · ${Math.round(r.kcal)} kcal${r.fat!=null?` · ${r.fat}g fat`:""}</div></div>`).join("");
-const leanTop=[...rows].filter(r=>r.protein>=20).sort((a,b)=>b.lean-a.lean).slice(0,4);
-$("leanGrid").innerHTML=leanTop.map(r=>`<div class="lean"><span class="score">${r.lean.toFixed(1)}g</span><b>${r.name}</b><span>${r.chain} · ₹${r.price} · ${r.protein}g protein / ${Math.round(r.kcal)} kcal · protein per 100 kcal</span></div>`).join("");
+].map(([t,r])=>`<div class="champ"><div class="tag">${t}</div><div class="name">${dot(r.type)}${r.name}</div><div class="big">₹${r.rpg.toFixed(2)}<span style="font-size:15px">/g</span></div><div class="meta">${r.chain} · ₹${r.price} · ${r.protein}g · ${Math.round(r.kcal)} kcal${r.fat!=null?` · ${r.fat}g fat`:""}</div></div>`).join("");
+$("leanGrid").innerHTML=[...rows].filter(r=>r.protein>=20).sort((a,b)=>b.lean-a.lean).slice(0,4).map(r=>`<div class="lean"><span class="score">${r.lean.toFixed(1)}g</span><b>${dot(r.type)}${r.name}</b><span>${r.chain} · ₹${r.price} · ${r.protein}g / ${Math.round(r.kcal)} kcal</span></div>`).join("");
 
-/* filters */
 const chains=[...new Set(rows.map(r=>r.chain))];
 chains.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;$("chainSel").appendChild(o)});
-let diet="all", tier=Infinity;
+let diet="all",tier=Infinity;
 document.querySelectorAll("[data-diet]").forEach(b=>b.onclick=()=>{diet=b.dataset.diet;document.querySelectorAll("[data-diet]").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
 document.querySelectorAll("[data-tier]").forEach(b=>b.onclick=()=>{tier=b.dataset.tier==="all"?Infinity:+b.dataset.tier;document.querySelectorAll("[data-tier]").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
 ["search","chainSel","sortSel"].forEach(id=>$(id).addEventListener("input",render));
 const sorters={rpg:(a,b)=>a.rpg-b.rpg,protein:(a,b)=>b.protein-a.protein,lean:(a,b)=>b.lean-a.lean,price:(a,b)=>a.price-b.price,fatlow:(a,b)=>(a.fat??999)-(b.fat??999)};
 function render(){
-  const q=$("search").value.toLowerCase(), ch=$("chainSel").value, s=$("sortSel").value;
+  const q=$("search").value.toLowerCase(),ch=$("chainSel").value,s=$("sortSel").value;
   let list=rows.filter(r=>(diet==="all"||(diet==="veg"?r.type==="v":r.type!=="v"))&&r.price<=tier&&(ch==="all"||r.chain===ch)&&(!q||(r.name+" "+r.chain).toLowerCase().includes(q)));
   list.sort(sorters[s]);
-  const winV=byRpg.find(r=>r.type==='v'), winN=byRpg.find(r=>r.type!=='v');
+  const winV=byRpg.find(r=>r.type==='v'),winN=byRpg.find(r=>r.type!=='v');
   $("tbody").innerHTML=list.map(r=>`<tr class="${r===winV||r===winN?'win':''}"><td class="item">${dot(r.type)}${r.name}${r.est?' <span class="est">[est]</span>':''}</td><td class="chain">${r.chain}</td><td class="num">₹${r.price}</td><td class="num">${r.protein}</td><td class="num">${Math.round(r.kcal)}</td><td class="num">${r.fat==null?"—":r.fat}</td><td class="num">${r.rpg.toFixed(2)}</td><td class="num">${r.per100.toFixed(1)}</td><td class="num">${r.lean.toFixed(1)}</td><td>${verdict(r)}</td></tr>`).join("")||'<tr><td colspan="10" style="text-align:left;padding:18px">No items match — loosen the budget or filters.</td></tr>';
   $("count").textContent=list.length+" items";
 }
 render();
 
-/* chain cards + budgets */
+const MEALS=[
+ ["McDonald's","Own app / dine-in: Everyday Value Meal ₹99 (McAloo 11.9g ₹8.32/g · Chicken Surprise 15.7g ₹6.30/g) — the only full meal beating burger-alone. McSpicy + Fries(M) no-drink ₹249 bundles HELP (₹9.5–9.9/g). Medium drink combos & McEgg Combo ₹235 HURT badly. Swiggy: Dandiya Meals ₹248.57, Happy Meals ₹219–339."],
+ ["Burger King","Own app Crazy Deals: 2 Crispy Chicken ₹99 (24.8g, ₹3.99/g ★), Crispy Veg Tasty Meal @99, 2 Crispy Veg ₹79. Super Saver dine-in: BK Veggie Meal ₹199, BK Chicken Meal ₹219, Whopper Jr Meal ₹229, Doomsday meals ₹299–449. Swiggy: Fizz/Peri Peri meals ₹148–189 promo (MRP ~2×). Value/Fizz meals hurt (₹20–30/g). Wing Deal 11pc boneless ₹329 (~52.8g est)."],
+ ["KFC","Own app: Chicken Krisper Meal banner @₹99*, code KFC50 = 50% off, 2pc H&C @₹99 on ₹499+ (2nd/3rd order). Buddy Meal ₹499/81g (₹6.16/g) · Mixed Zinger Doubles ₹348.57/52g · Wednesday 15pc ₹399 ≈137–147g (₹2.71–2.91/g, Wed only) · Wed 10pc H&C ₹649/190g. Feastival & Value Lunch: gone. Breakfast n/a."],
+ ["Domino's","Everyday Value pairs: 2×Peppy Paneer ₹278/68g = ₹4.09/g · 2×Dominator ₹438/76g = ₹5.76/g (dine/app only, Mania excluded). Happy Cheesy Hours Gujarat: BOGO Medium/Large dine-in Mon–Fri 4–6pm. Meal for 2/4 combos HURT (₹8–15/g). Mania +₹40 drink dilutes."],
+ ["Pizza Hut","Official site: Buy-1-Get-3-Free from ₹459 base → ~89.8g protein (₹5.11/g, veg options). Margherita Medium standalone ₹239/60.7g = ₹3.94/g (official). Zomato Ahm: Party Packs ₹1874–2068 HURT (₹10–11/g); Flavour Fun Box of 4 entry ₹399/74.2g = ₹5.38/g. Cheesy Spicy Delight Personal ₹155/31.3g = ₹4.95/g."],
+ ["Subway","No true meals in Ahmedabad: Coke Combos add ₹40–50 for 0g protein (HURT, '47% OFF' label = 3–7% real). No bowl/salad meals. Footlongs (Zomato Ahm): Double Egg 30cm ₹379/52g = ₹7.29/g per half-meal best; BMT 30cm ₹549/52g. Breakfast combos exist in Delhi/Mumbai, not Ahm menus."],
+ ["Taco Bell","Best value = Everyday Value 4-packs: 4×Habanero Chicken ₹543/72g = ₹7.54/g (brand-direct ₹476 = ₹6.61/g). Big Bell Boxes: brand-direct ₹349–529 vs aggregator ₹606–751 (All Chicken ₹529/49.4g). Meal Mania & item meals HURT. Super Saver BOX = BBB Classic Veg (Kudasan ₹349 vs CG ₹695 — channel!)."],
+ ["La Pino'z","BOGO Wed/Fri Medium+Large (app): 2 Large from ₹685 — best format ₹/g [est weights]. Party: 2 Medium ₹799 / 2 Large ₹999. Regular @₹149 promos beat Personal per area. Lunch Feast ₹149 veg / ₹189 chicken (contents unverified). 4-in-1 Giant ₹799–999 for groups. Many Ahm outlets vegetarian-only."],
+];
+$("mealGrid").innerHTML=MEALS.map(([c,t])=>`<article class="mcard"><h3>${c}</h3><div class="msub">Meals, combos &amp; channel offers</div><p style="font-size:14px;margin:0">${t}</p></article>`).join("");
+
 const chainWin={
- "McDonald's":[["Non-Veg","McEgg + Protein Plus slice"],["Veg","McAloo Tikki + 2× Protein Plus"],["Most protein","Chicken Maharaja Mac + 2× Protein Plus"]],
- "Burger King":[["Non-Veg","Chicken Tandoori Grill"],["Bulk","Grilled Chicken Wings 15pc"],["Veg","Paneer King's Melt*"]],
+ "McDonald's":[["Non-Veg","McEgg + Protein Plus slice"],["All-protein king","Chicken Maharaja Mac + 3× Protein Plus"],["Veg","McAloo Tikki + 2× Protein Plus"]],
+ "Burger King":[["Non-Veg","Chicken Tandoori Grill"],["Best deal","2 Crispy Chicken (Crazy Deal)"],["Veg","Paneer King's Melt*"]],
  "KFC":[["Non-Veg","Smoky Red Grilled 2pc"],["Bulk (Wed)","Wednesday 15pc Bucket (Wed only)"],["Veg","Paneer Zinger"]],
- "Domino's":[["Veg ★","Pizza Mania Classic"],["Non-Veg","Pizza Mania Chicken Sausage"],["Most protein","Chicken Dominator Regular"]],
- "Pizza Hut":[["Veg","Margherita Personal"],["Non-Veg value","BBQ Baked Wings 6pc"],["Most protein","Southern Fiery Chicken Personal"]],
- "Subway":[["Non-Veg","Italian BMT Chicken Wrap"],["Veg","Paneer Tikka Signature Wrap"]],
- "Taco Bell":[["Non-Veg","(Lite) Maxx Protein Bowl Chicken"],["Most protein","Boss Burrito Chicken"],["Veg","(Lite) Banger Salad Paneer"]],
+ "Domino's":[["Veg ★","Pizza Mania Classic"],["Non-Veg","Pizza Mania Chicken Sausage"],["Build","Peppy Paneer Cheese Burst Regular"]],
+ "Pizza Hut":[["Veg","Margherita Personal"],["Value find","Cheesy Spicy Delight Personal (FFP)"],["Most protein","Southern Fiery Chicken Personal"]],
+ "Subway":[["Non-Veg","Italian BMT Chicken Wrap"],["Egg","Double Egg Omelette 30cm (half = ₹190)"],["Veg","Paneer Tikka Signature Wrap"]],
+ "Taco Bell":[["Value","Chicken Zingy Kicks 10pc"],["Lean bowl","(Lite) Maxx Protein Bowl Chicken"],["Most protein","Boss Burrito Chicken"]],
  "La Pino'z":[["Non-Veg [est]","Texas BBQ'ed Personal"],["Veg [est]","Margherita Personal"]],
- "Wow! Momo":[["Non-Veg [est]","Chicken Thukpa bowl"],["Veg [est]","Chatpata Paneer Steam 5pc"]],
 };
 $("chainGrid").innerHTML=chains.map(c=>{
-  const items=Object.entries(chainWin[c]||{}).map(([k])=>k); // placeholder guard
   const lines=(chainWin[c]||[]).map(([label,name])=>{
     const r=rows.find(x=>x.chain===c&&x.name===name);
-    return r?`<li><span><span class="est">${label}</span><br><span class="win-item">${r.name}</span></span><span class="mono">₹${r.price} · ${r.protein}g<br>₹${r.rpg.toFixed(2)}/g</span></li>`:`<li><span>${label}: ${name}</span></li>`;
+    return r?`<li><span><span class="est">${label}</span><br><b>${r.name}</b></span><span class="mono">₹${r.price} · ${r.protein}g<br>₹${r.rpg.toFixed(2)}/g</span></li>`:`<li><span>${label}: ${name}</span></li>`;
   }).join("");
-  return `<article class="ccard"><h3>${c}</h3><div class="sub">Chain winners — best protein value</div><ul>${lines}</ul></article>`;
+  return `<article class="ccard"><h3>${c}</h3><div class="sub">Chain winners</div><ul>${lines}</ul></article>`;
 }).join("");
 const budgets=[
- [100,"Smoky Red Grilled 1pc (KFC) — ₹99, 21g, only 171 kcal","Pizza Mania Classic (Domino's) — ₹50, ~17g"],
- [200,"Smoky Red Grilled 2pc (KFC) — ₹195, 42g","Margherita Personal (Pizza Hut) — 31.9g; or 4× Domino Classic (combo)"],
- [300,"Grilled Wings 10pc (BK, dine-in) — ₹279, 70g","2× Margherita Personal + Domino Classic — ~81g (combo)"],
- [350,"Grilled 10pc + Fried 2pc (BK) — ₹344, 81.6g (combo)","3× Margherita Personal — ₹327, 95.7g verified (combo)"],
+ [100,"Smoky Red Grilled 1pc (KFC) — ₹99, 21g, 171 kcal","Pizza Mania Classic — ₹50, ~17g · or 2× for ₹100"],
+ [200,"Smoky Red Grilled 2pc (KFC) — ₹195, 42g","Margherita Personal (PH) — 31.9g · or 4× Domino Classic (combo)"],
+ [300,"BK Grilled Wings 10pc dine-in — ₹279, 70g","2× PH Margherita + Domino Classic — ~81g (combo)"],
+ [350,"BK Grilled 10pc + Fried 2pc — ₹344, 81.6g (combo)","3× PH Margherita — ₹327, 95.7g verified (combo)"],
 ];
 $("budgetGrid").innerHTML=budgets.map(([amt,nv,v])=>`<div class="bcard"><div class="amt">₹${amt}</div><p><span class="dot nv"></span><b>Non-veg:</b> ${nv}</p><p><span class="dot veg"></span><b>Veg:</b> ${v}</p></div>`).join("");
 </script>
