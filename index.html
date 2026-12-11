@@ -294,6 +294,9 @@ const DATA=[
  ["Taco Bell","Big Bell Box All Chicken (brand-direct)","n",529,49.4,1343,null,0],
  ["La Pino'z","Margherita Regular @89 (Menu @89 own-app)","v",89,23.4,625,null,1],
  ["La Pino'z","BOGO 2× Texas BBQ'ed Medium (Wed/Fri)","n",545,129,2583,51,1],
+ ["Burger King","Veg Makhani Burst Double Patty (Crazy Deal)","v",79,10.2,450,null,1],
+ ["McDonald's","New McSaver Chicken Surprise (Take Away)","n",69,12.3,450,null,1],
+ ["KFC","Korean Dunked 2pc Hot Wings","n",89,11,240,null,1],
 ];
 const rows=DATA.map(d=>({chain:d[0],name:d[1],type:d[2],price:d[3],protein:d[4],kcal:d[5],fat:d[6],est:d[7],rpg:d[3]/d[4],per100:100*d[4]/d[3],lean:100*d[4]/d[5]}));
 const $=id=>document.getElementById(id);
@@ -326,14 +329,14 @@ function render(){
 render();
 
 const MEALS=[
- ["McDonald's","Own app / dine-in: Everyday Value Meal ₹99 (McAloo 11.9g ₹8.32/g · Chicken Surprise 15.7g ₹6.30/g) — the only full meal beating burger-alone. McSpicy + Fries(M) no-drink ₹249 bundles HELP (₹9.5–9.9/g). Medium drink combos & McEgg Combo ₹235 HURT badly. Swiggy: Dandiya Meals ₹248.57, Happy Meals ₹219–339."],
- ["Burger King","Own app Crazy Deals: 2 Crispy Chicken ₹99 (24.8g, ₹3.99/g ★), Crispy Veg Tasty Meal @99, 2 Crispy Veg ₹79. Super Saver dine-in: BK Veggie Meal ₹199, BK Chicken Meal ₹219, Whopper Jr Meal ₹229, Doomsday meals ₹299–449. Swiggy: Fizz/Peri Peri meals ₹148–189 promo (MRP ~2×). Value/Fizz meals hurt (₹20–30/g). Wing Deal 11pc boneless ₹329 (~52.8g est)."],
- ["KFC","Own app: Chicken Krisper Meal banner @₹99*, code KFC50 = 50% off, 2pc H&C @₹99 on ₹499+ (2nd/3rd order). Buddy Meal ₹499/81g (₹6.16/g) · Mixed Zinger Doubles ₹348.57/52g · Wednesday 15pc ₹399 ≈137–147g (₹2.71–2.91/g, Wed only) · Wed 10pc H&C ₹649/190g. Feastival & Value Lunch: gone. Breakfast n/a."],
- ["Domino's","Everyday Value pairs: 2×Peppy Paneer ₹278/68g = ₹4.09/g · 2×Dominator ₹438/76g = ₹5.76/g (dine/app only, Mania excluded). Happy Cheesy Hours Gujarat: BOGO Medium/Large dine-in Mon–Fri 4–6pm. Meal for 2/4 combos HURT (₹8–15/g). Mania +₹40 drink dilutes."],
+ ["McDonald's","Own app Take Away (Safal): McEgg/Surprise/Aloo Regular Meals ₹99 (15.6g/15.7g/11.9g) · Snack Combos from ₹69 · KING Movie Meal (M) ₹275 · Gochujang meals ₹199–229 · McVeggie/McChicken Meal ₹149 · McSpicy Meal ₹209. McDelivery list: Medium combos HURT (drinks dilute). Swiggy/Zomato: Dandiya Meals ₹248.57, Happy Meals ₹219–339 — identical prices both apps."],
+ ["Burger King","Own app dine-in Crazy Deals: 2 Crispy Chicken ₹99 (24.8g, ₹3.99/g ★), Crispy Veg Tasty Meal @99, 2 Crispy Veg ₹79. Delivery channel: Crispy Veg @₹29 (code CRISPYVEG29, first order), Veg Makhani Double ₹79 (10.2g), Peri Peri meals ₹148–159, Deluxe Duos ₹199 promo, Mix'N'Match Value Duos ₹109/139, Classic Duos ₹149/199. Super Saver dine-in meals ₹199–449 hurt vs burgers alone. Swiggy Fizz meals ₹148–189 promo."],
+ ["KFC","Own app: Chicken Krisper Meal @₹99*237 banner, KFC50 = 50% off, 2pc HC @₹99 on ₹499+ (2nd/3rd order). Dunked Korean range ₹89–349 (Zinger ₹249, Box Meal ₹349). Buddy Meal ₹499/81g (₹6.16/g) · Mixed Zinger Doubles ₹348.57/52g · Wednesday 15pc ₹399 ≈137–147g (₹2.71–2.91/g, Wed only) · Wed 10pc HC ₹649/190g. Feastival & Value Lunch: gone."],
+ ["Domino's","Own app: free delivery above ₹99 · 1 PLUS 1 — 2 Medium from ₹199 each · Dominoid slices from ₹119. App promo prices: Capsicum Mania ₹69, Veg Parcel ₹29, Garlic Breadsticks ₹99, Choco Lava ₹99. Everyday Value pairs: 2×Peppy Paneer ₹278/68g = ₹4.09/g · 2×Dominator ₹438/76g = ₹5.76/g. Happy Cheesy Hours Gujarat dine-in BOGO. Meal for 2/4 HURT (₹8–15/g). Mania +₹40 drink dilutes."],
  ["Pizza Hut","Official site: Buy-1-Get-3-Free from ₹459 base → ~89.8g protein (₹5.11/g, veg options). Margherita Medium standalone ₹239/60.7g = ₹3.94/g (official). Zomato Ahm: Party Packs ₹1874–2068 HURT (₹10–11/g); Flavour Fun Box of 4 entry ₹399/74.2g = ₹5.38/g. Cheesy Spicy Delight Personal ₹155/31.3g = ₹4.95/g."],
  ["Subway","No true meals in Ahmedabad: Coke Combos add ₹40–50 for 0g protein (HURT, '47% OFF' label = 3–7% real). No bowl/salad meals. Footlongs (Zomato Ahm): Double Egg 30cm ₹379/52g = ₹7.29/g per half-meal best; BMT 30cm ₹549/52g. Breakfast combos exist in Delhi/Mumbai, not Ahm menus."],
  ["Taco Bell","Best value = Everyday Value 4-packs: 4×Habanero Chicken ₹543/72g = ₹7.54/g (brand-direct ₹476 = ₹6.61/g). Big Bell Boxes: brand-direct ₹349–529 vs aggregator ₹606–751 (All Chicken ₹529/49.4g). Meal Mania & item meals HURT. Super Saver BOX = BBB Classic Veg (Kudasan ₹349 vs CG ₹695 — channel!)."],
- ["La Pino'z","BOGO Wed/Fri Medium+Large (app): 2 Large from ₹685 — best format ₹/g [est weights]. Party: 2 Medium ₹799 / 2 Large ₹999. Regular @₹149 promos beat Personal per area. Lunch Feast ₹149 veg / ₹189 chicken (contents unverified). 4-in-1 Giant ₹799–999 for groups. Many Ahm outlets vegetarian-only."],
+ ["La Pino'z","Own app (Shyamal, veg-only outlet): Menu @89 — Margherita/Capsicum&Paneer/Onions&Paneer Regulars ₹89 · Personal Giant Slices ₹120–265 · offers LP50FR2 (2nd pizza 50% off), SAVE50, B2G1 FREE on ₹349+, LPN50/75/100. BOGO Wed/Fri 2 Large from ₹685 [est]. Party 2M ₹799 / 2L ₹999. Lunch Feast ₹149/189. Many Ahm outlets vegetarian-only — chicken at select outlets only."],
 ];
 $("mealGrid").innerHTML=MEALS.map(([c,t])=>`<article class="mcard"><h3>${c}</h3><div class="msub">Meals, combos &amp; channel offers</div><p style="font-size:14px;margin:0">${t}</p></article>`).join("");
 
