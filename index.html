@@ -171,7 +171,7 @@ footer{border-top:2px solid var(--rule);margin-top:26px;padding:22px 0 42px;colo
   </div>
   <div class="row">
     <input class="search" id="search" type="search" placeholder="Search item or chain… (smoky, paneer, dunked)" aria-label="Search items">
-    <select class="pill" id="chainSel" aria-label="Filter by chain"><option value="all">All chains</option></select>
+    <span id="chainPills" style="display:contents" role="group" aria-label="Filter by food chain"></span>
     <select class="pill" id="sortSel" aria-label="Sort chart">
       <option value="rpg">Sort: ₹ per gram protein ↑</option>
       <option value="protein">Sort: Most protein ↓</option>
@@ -312,15 +312,29 @@ $("champs").innerHTML=[
 $("leanGrid").innerHTML=[...rows].filter(r=>r.protein>=20).sort((a,b)=>b.lean-a.lean).slice(0,4).map(r=>`<div class="lean"><span class="score">${r.lean.toFixed(1)}g</span><b>${dot(r.type)}${r.name}</b><span>${r.chain} · ₹${r.price} · ${r.protein}g / ${Math.round(r.kcal)} kcal</span></div>`).join("");
 
 const chains=[...new Set(rows.map(r=>r.chain))];
-chains.forEach(c=>{const o=document.createElement("option");o.value=c;o.textContent=c;$("chainSel").appendChild(o)});
+const selChains=new Set();
+function chainPill(label,val){
+  const b=document.createElement("button");b.className="pill";b.textContent=label;b.dataset.chain=val;
+  b.setAttribute("aria-pressed", val==="all"?"true":"false");
+  b.onclick=()=>{
+    if(val==="all") selChains.clear(); else selChains.has(val)?selChains.delete(val):selChains.add(val);
+    document.querySelectorAll("#chainPills .pill").forEach(x=>{
+      const v=x.dataset.chain;
+      x.setAttribute("aria-pressed", v==="all" ? String(selChains.size===0) : String(selChains.has(v)));
+    });
+    render();
+  };
+  $("chainPills").appendChild(b);
+}
+chainPill("All chains","all"); chains.forEach(c=>chainPill(c,c));
 let diet="all",tier=Infinity;
 document.querySelectorAll("[data-diet]").forEach(b=>b.onclick=()=>{diet=b.dataset.diet;document.querySelectorAll("[data-diet]").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
 document.querySelectorAll("[data-tier]").forEach(b=>b.onclick=()=>{tier=b.dataset.tier==="all"?Infinity:+b.dataset.tier;document.querySelectorAll("[data-tier]").forEach(x=>x.setAttribute("aria-pressed",x===b));render()});
-["search","chainSel","sortSel"].forEach(id=>$(id).addEventListener("input",render));
+["search","sortSel"].forEach(id=>$(id).addEventListener("input",render));
 const sorters={rpg:(a,b)=>a.rpg-b.rpg,protein:(a,b)=>b.protein-a.protein,lean:(a,b)=>b.lean-a.lean,price:(a,b)=>a.price-b.price,fatlow:(a,b)=>(a.fat??999)-(b.fat??999)};
 function render(){
-  const q=$("search").value.toLowerCase(),ch=$("chainSel").value,s=$("sortSel").value;
-  let list=rows.filter(r=>(diet==="all"||(diet==="veg"?r.type==="v":r.type!=="v"))&&r.price<=tier&&(ch==="all"||r.chain===ch)&&(!q||(r.name+" "+r.chain).toLowerCase().includes(q)));
+  const q=$("search").value.toLowerCase(),s=$("sortSel").value;
+  let list=rows.filter(r=>(diet==="all"||(diet==="veg"?r.type==="v":r.type!=="v"))&&r.price<=tier&&(!selChains.size||selChains.has(r.chain))&&(!q||(r.name+" "+r.chain).toLowerCase().includes(q)));
   list.sort(sorters[s]);
   const winV=byRpg.find(r=>r.type==='v'),winN=byRpg.find(r=>r.type!=='v');
   $("tbody").innerHTML=list.map(r=>`<tr class="${r===winV||r===winN?'win':''}"><td class="item" data-label="Item">${dot(r.type)}${r.name}${r.est?' <span class="est">[est]</span>':''}</td><td class="chain" data-label="Chain">${r.chain}</td><td class="num" data-label="Price">₹${r.price}</td><td class="num" data-label="Protein">${r.protein}g</td><td class="num" data-label="Calories">${Math.round(r.kcal)}</td><td class="num" data-label="Fat">${r.fat==null?"—":r.fat+"g"}</td><td class="num" data-label="₹/g protein">${r.rpg.toFixed(2)}</td><td class="num" data-label="g per ₹100">${r.per100.toFixed(1)}</td><td class="num" data-label="P/100kcal">${r.lean.toFixed(1)}</td><td data-label="Fat verdict">${verdict(r)}</td></tr>`).join("")||'<tr><td colspan="10" style="text-align:left;padding:18px">No items match — loosen the budget or filters.</td></tr>';
