@@ -95,7 +95,7 @@ tr.win td{background:#ECF6EF}
 section{padding:30px 0 6px}
 h2.sec{font-size:clamp(26px,4vw,40px);border-bottom:2px solid var(--rule);padding-bottom:10px;margin-bottom:16px}
 h2.sec .thin{color:var(--mut);font-family:"Archivo",sans-serif;font-weight:700;font-size:.42em;letter-spacing:.02em;text-transform:none;vertical-align:middle}
-.chain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(320px,1fr));gap:16px}
+.chain-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(320px,100%),1fr));gap:16px}
 .ccard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
 .ccard h3{font-size:20px;font-family:"Fraunces",serif;font-weight:900}
 .ccard .sub{color:var(--mut);font-size:13px;font-weight:600;margin:2px 0 10px}
@@ -108,7 +108,7 @@ h2.sec .thin{color:var(--mut);font-family:"Archivo",sans-serif;font-weight:700;f
 .bcard p{margin:6px 0;font-size:14px}
 .notes{background:var(--paper2);border:1px solid var(--line);border-radius:var(--r);padding:18px 22px;font-size:14px}
 .notes li{margin:5px 0}
-.meal-tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(340px,1fr));gap:16px}
+.meal-tables{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(340px,100%),1fr));gap:16px}
 .mcard{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px}
 .mcard h3{font-family:"Fraunces",serif;font-weight:900;font-size:20px;margin-bottom:4px}
 .mcard .msub{color:var(--mut);font-size:13px;font-weight:600;margin-bottom:10px}
@@ -118,6 +118,20 @@ h2.sec .thin{color:var(--mut);font-family:"Archivo",sans-serif;font-weight:700;f
 footer{border-top:2px solid var(--rule);margin-top:26px;padding:22px 0 42px;color:var(--mut);font-size:13px;font-weight:600}
 @media (max-width:640px){ .hero h1{font-size:44px} }
 @media (prefers-reduced-motion:reduce){ html{scroll-behavior:auto} }
+@media (max-width:760px){
+  .topnav{position:static}
+  .filters{top:0}
+  .wrap{padding:0 14px}
+  table{min-width:0;border:none;background:transparent;box-shadow:none}
+  thead{display:none}
+  tbody tr{display:block;background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:12px;padding:10px 14px}
+  tbody td{display:flex;justify-content:space-between;align-items:baseline;gap:16px;border-bottom:1px dashed #EDE6D5;padding:6px 0;text-align:right}
+  tbody td::before{content:attr(data-label);font-size:11px;letter-spacing:.07em;text-transform:uppercase;color:var(--mut);font-weight:800;text-align:left;flex:none}
+  tbody td.item{display:block;text-align:left;font-size:16px;border-bottom:1px solid var(--line);padding-bottom:8px}
+  tbody td.item::before{display:none}
+  tbody td.chain{justify-content:flex-start}
+  tbody td.chain::before{display:none}
+}
 </style>
 </head>
 <body>
@@ -258,6 +272,26 @@ const DATA=[
  ["Taco Bell","Hot & Cheesy Crunchwrap Veg","v",245,23.1,541,25.6,0],["Taco Bell","Boss Burrito Veg","v",339,27.7,858,30.7,0],
  ["La Pino'z","Texas BBQ'ed Personal","n",175,42.6,775,15.3,1],["La Pino'z","La Pino'z Chicken Trifecta Personal","n",245,48.2,777,23.7,1],
  ["La Pino'z","Margherita Personal","v",120,41.6,1008,42.9,1],["La Pino'z","Paneer Tikka Butter Masala Personal","v",215,44.2,879,null,1],
+ // ── Meals & combos (in-list, channel prices as captured) ──
+ ["McDonald's","McEgg Regular Meal (Take Away offer)","e",99,15.6,633,22,1],
+ ["McDonald's","Chicken Surprise Regular Meal (Take Away)","n",99,15.7,675,null,1],
+ ["McDonald's","McAloo Tikki Regular Meal (Take Away)","v",99,11.9,675,null,1],
+ ["Burger King","2 Crispy Veg (Crazy Deal)","v",79,14.2,612,20,0],
+ ["Burger King","Crispy Veg Tasty Meal @99 (Crazy Deal)","v",99,10.7,693,null,0],
+ ["Burger King","BK Chicken Meal For 1 (Super Saver)","n",219,17.3,650,null,1],
+ ["KFC","Chicken Krisper Meal @99 (own-app banner)","n",99,22,771,22,1],
+ ["KFC","Buddy Meal — 2 Classic Zingers + Med Popcorn","n",499,81,1700,78,1],
+ ["KFC","Mixed Zinger Doubles (Classic + Tandoori)","n",349,52,1514,null,0],
+ ["Domino's","Everyday Value 2× Peppy Paneer Regular (pair)","v",278,68,1714,78.2,0],
+ ["Domino's","Everyday Value 2× Double Cheese Margherita Medium","v",398,95.2,2463,99,0],
+ ["Pizza Hut","Margherita Medium standalone (official)","v",239,60.7,1377,40.3,0],
+ ["Pizza Hut","Buy 1 Get 3 Free — Veggie Feast Medium combo","v",459,89.8,2356,null,0],
+ ["Pizza Hut","Flavour Fun Box of 4 Veg (entry combo)","v",399,74.2,3320,null,1],
+ ["Subway","Tandoori Chicken Sandwich + Coke Combo","n",319,23,650,16,1],
+ ["Taco Bell","Everyday Value 4× Habanero Burrito Chicken","n",543,72,1880,56.4,0],
+ ["Taco Bell","Big Bell Box All Chicken (brand-direct)","n",529,49.4,1343,null,0],
+ ["La Pino'z","Margherita Regular @89 (Menu @89 own-app)","v",89,23.4,625,null,1],
+ ["La Pino'z","BOGO 2× Texas BBQ'ed Medium (Wed/Fri)","n",545,129,2583,51,1],
 ];
 const rows=DATA.map(d=>({chain:d[0],name:d[1],type:d[2],price:d[3],protein:d[4],kcal:d[5],fat:d[6],est:d[7],rpg:d[3]/d[4],per100:100*d[4]/d[3],lean:100*d[4]/d[5]}));
 const $=id=>document.getElementById(id);
@@ -284,7 +318,7 @@ function render(){
   let list=rows.filter(r=>(diet==="all"||(diet==="veg"?r.type==="v":r.type!=="v"))&&r.price<=tier&&(ch==="all"||r.chain===ch)&&(!q||(r.name+" "+r.chain).toLowerCase().includes(q)));
   list.sort(sorters[s]);
   const winV=byRpg.find(r=>r.type==='v'),winN=byRpg.find(r=>r.type!=='v');
-  $("tbody").innerHTML=list.map(r=>`<tr class="${r===winV||r===winN?'win':''}"><td class="item">${dot(r.type)}${r.name}${r.est?' <span class="est">[est]</span>':''}</td><td class="chain">${r.chain}</td><td class="num">₹${r.price}</td><td class="num">${r.protein}</td><td class="num">${Math.round(r.kcal)}</td><td class="num">${r.fat==null?"—":r.fat}</td><td class="num">${r.rpg.toFixed(2)}</td><td class="num">${r.per100.toFixed(1)}</td><td class="num">${r.lean.toFixed(1)}</td><td>${verdict(r)}</td></tr>`).join("")||'<tr><td colspan="10" style="text-align:left;padding:18px">No items match — loosen the budget or filters.</td></tr>';
+  $("tbody").innerHTML=list.map(r=>`<tr class="${r===winV||r===winN?'win':''}"><td class="item" data-label="Item">${dot(r.type)}${r.name}${r.est?' <span class="est">[est]</span>':''}</td><td class="chain" data-label="Chain">${r.chain}</td><td class="num" data-label="Price">₹${r.price}</td><td class="num" data-label="Protein">${r.protein}g</td><td class="num" data-label="Calories">${Math.round(r.kcal)}</td><td class="num" data-label="Fat">${r.fat==null?"—":r.fat+"g"}</td><td class="num" data-label="₹/g protein">${r.rpg.toFixed(2)}</td><td class="num" data-label="g per ₹100">${r.per100.toFixed(1)}</td><td class="num" data-label="P/100kcal">${r.lean.toFixed(1)}</td><td data-label="Fat verdict">${verdict(r)}</td></tr>`).join("")||'<tr><td colspan="10" style="text-align:left;padding:18px">No items match — loosen the budget or filters.</td></tr>';
   $("count").textContent=list.length+" items";
 }
 render();
